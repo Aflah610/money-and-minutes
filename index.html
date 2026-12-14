@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money &amp; Minutes</title>
+<meta name="description" content="Money & Minutes is one simple app to plan your money and cut your screen time. Works on iPhone, Android and the web. Pay what you want.">
+<meta name="claude:search" content="Landing website for Money & Minutes, a two-in-one budget planner and digital detox app. Shows phone screenshots, features for money planning and screen-time reduction, a pay-what-you-want button, and steps to install the web app on iPhone and Android. Dark navy design with yellow and mint accents, like an app product launch page.">
+<meta name="theme-color" content="#070d24">
+<meta property="og:title" content="Money & Minutes">
+<meta property="og:description" content="Plan your money. Cut your screen time. One simple app, pay what you want.">
+<meta property="og:image" content="/icons/icon-512.png">
+<link rel="icon" type="image/png" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070d24;--card:#0f1838;--line:#22305f;--ink:#f2f4ff;--mute:#9aa6d6;--sun:#f7e463;--mint:#6fe3c1;--blue:#2a3fd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto;padding:0 max(18px,5vw)}
+nav{position:sticky;top:0;z-index:5;background:#070d24e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:10px}
+nav .links{display:flex;gap:18px;align-items:center}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+@media(max-width:640px){nav .links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;background:var(--sun);color:#070d24!important;font-weight:800;text-decoration:none;border:0;font-size:17px}
+.btn.alt{background:#ffffff12;color:var(--ink)!important}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 0}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(40% 50% at 75% 40%,#2a3fd655,transparent 70%),radial-gradient(30% 40% at 20% 20%,#6fe3c122,transparent 70%);pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:#ffffff10;border:1px solid #ffffff1a;border-radius:20px;padding:5px 14px;font-size:14px;color:var(--mute);margin-bottom:18px}
+h1{font-size:clamp(40px,7vw,68px);font-weight:900;letter-spacing:-.02em}
+h1 .y{color:var(--sun)}h1 .m{color:var(--mint)}
+.lead{font-size:clamp(17px,2vw,20px);color:#c8cff0;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{color:var(--mute);font-size:14px;margin-top:12px}
+.phones{position:relative;height:clamp(440px,52vw,600px)}
+.phone{position:absolute;width:min(270px,46%);aspect-ratio:390/844;border-radius:40px;background:#000;padding:9px;box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff22}
+.phone{overflow:hidden}.phone iframe{width:390px;height:844px;border:0;border-radius:32px;display:block;transform-origin:0 0;transform:scale(var(--k,.65));pointer-events:none}
+.phone.a{left:8%;top:0;transform:rotate(-5deg);z-index:2}
+.phone.b{right:6%;top:50px;transform:rotate(6deg)}
+@media(max-width:860px){.phones{height:500px}.phone{width:min(240px,48%)}.phone.a{left:2%}.phone.b{right:2%}}
+
+section{padding:clamp(56px,8vw,100px) 0}
+h2{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:40em;margin:12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:36px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border-radius:28px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.panel.money{background:linear-gradient(150deg,#2a3fd6,#141d63 70%)}
+.panel.detox{background:linear-gradient(150deg,#0f5a55,#0b2a3a 70%)}
+.panel h3{font-size:28px;font-weight:900;margin-bottom:6px}
+.panel p{margin:0 0 16px;color:#dfe4ff}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;align-items:flex-start}
+.panel li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:7px;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23070d24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.panel.detox li::before{background-color:var(--mint)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--sun);color:#070d24;font:900 18px "Red Hat Display",sans-serif;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:16px}
+
+.price{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
+.amt{font:900 clamp(56px,9vw,88px)/1 "Red Hat Display",sans-serif;color:var(--sun)}
+.amt small{font-size:20px;color:var(--mute);font-weight:700}
+.price .box{display:grid;gap:10px}
+.note{font-size:14px;color:var(--mute)}
+
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+@media(max-width:760px){.install{grid-template-columns:minmax(0,1fr)}}
+.install .card{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
+.install h3{font-size:22px;margin-bottom:10px}
+.install ol{margin:0;padding-left:20px;color:#c8cff0;display:grid;gap:6px}
+
+.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+@media(max-width:760px){.privacy{grid-template-columns:minmax(0,1fr)}}
+.privacy div{border-top:2px solid var(--mint);padding-top:14px}
+.privacy h3{font-size:19px;margin-bottom:4px}
+.privacy p{margin:0;color:var(--mute);font-size:16px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#top"><img src="/icons/icon-192.png" alt="">Money &amp; Minutes</a>
+  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#price">Price</a><a class="btn" href="/app/">Open app</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="in">
+  <div>
+    <span class="tag">For iPhone, Android and the web</span>
+    <h1>Save more <span class="y">money</span>.<br>Waste fewer <span class="m">minutes</span>.</h1>
+    <p class="lead">One simple app that shows where your money goes and how much time your phone takes. Set a budget, log spending in two taps, run phone-free focus sessions and build a streak.</p>
+    <div class="cta">
+      <a class="btn" id="payBtn" href="#price">Get it, pay what you want</a>
+      <a class="btn alt" href="/app/">Try the app</a>
+    </div>
+    <p class="small">No sign-up. No ads. Your data stays on your phone.</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone a"><iframe src="/app/#money" title="Money screen" tabindex="-1" loading="lazy"></iframe></div>
+    <div class="phone b"><iframe src="/app/#detox" title="Detox screen" tabindex="-1" loading="lazy"></iframe></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="in">
+  <h2>Two tools that work together</h2>
+  <p class="sub">Money and time leak away in the same place: your phone. Money &amp; Minutes helps you see both and take control of both.</p>
+  <div class="two">
+    <div class="panel money">
+      <h3>Money</h3>
+      <p>Know exactly what's left and what you can safely spend today.</p>
+      <ul>
+        <li>Monthly income, savings goal and budgets per category</li>
+        <li>Add an expense in two taps from the + button</li>
+        <li>"Safe to spend per day" worked out for you</li>
+        <li>Warnings when a category goes over budget</li>
+        <li>Expenses grouped by day, with undo</li>
+      </ul>
+    </div>
+    <div class="panel detox">
+      <h3>Minutes</h3>
+      <p>Take back hours from scrolling, one small win at a time.</p>
+      <ul>
+        <li>Phone-free focus timer: 15, 25, 45 or 60 minutes</li>
+        <li>Log daily screen time against your own limit</li>
+        <li>7-day chart and a streak for days under the limit</li>
+        <li>Six simple daily detox habits to tick off</li>
+        <li>Works offline once installed</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="in">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Pay what you want</h3><p>Choose any amount. ₹199 is suggested. Pay by UPI or card.</p></div>
+    <div class="step"><b>2</b><h3>Open your link</h3><p>You get the app link right away on the payment confirmation.</p></div>
+    <div class="step"><b>3</b><h3>Add to home screen</h3><p>It installs like a normal app on iPhone and Android.</p></div>
+  </div>
+</div></section>
+
+<section id="price" style="padding-top:0"><div class="in">
+  <div class="price">
+    <div>
+      <h2>Pay what feels fair</h2>
+      <p class="sub">Money &amp; Minutes is made by one independent developer at Stretford Labs in Kerala. Pay any amount you like and get every feature, with every future update included.</p>
+    </div>
+    <div class="box">
+      <div class="amt">₹199 <small>suggested</small></div>
+      <a class="btn" id="payIndia" href="#">Pay in India (UPI / card)</a>
+      <a class="btn alt" id="payIntl" href="#">Pay from abroad (card)</a>
+      <p class="note">Secure checkout by Razorpay (India) and Dodo Payments (international).</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="install" style="padding-top:0"><div class="in">
+  <h2>Install on your phone</h2>
+  <div class="install">
+    <div class="card"><h3>iPhone</h3><ol><li>Open the app link in <b>Safari</b></li><li>Tap the <b>Share</b> button</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li></ol></div>
+    <div class="card"><h3>Android</h3><ol><li>Open the app link in <b>Chrome</b></li><li>Tap <b>Install app</b> when it pops up, or open the ⋮ menu</li><li>Tap <b>Add to Home screen</b> or <b>Install</b></li></ol></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>Private by design</h2>
+  <div class="privacy">
+    <div><h3>No account</h3><p>Nothing to sign up for. Open it and start.</p></div>
+    <div><h3>Stays on your phone</h3><p>Your numbers are saved only on your device, never on a server.</p></div>
+    <div><h3>Backup anytime</h3><p>Copy a backup and restore it on a new phone.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>© 2026 Stretford Labs · stretfordlabs.in</span>
+  <span>Money &amp; Minutes</span>
+</div></footer>
+
+<script>
+{
+/* Paste your payment links here */
+const RAZORPAY_LINK='';  /* e.g. https://rzp.io/l/yourpage */
+const DODO_LINK='';      /* your Dodo Payments checkout link */
+const set=(id,url)=>{const a=document.getElementById(id);if(url){a.href=url;a.rel='noopener'}else{a.href='#price'}};
+set('payIndia',RAZORPAY_LINK);set('payIntl',DODO_LINK);
+const fit=()=>document.querySelectorAll('.phone').forEach(p=>p.style.setProperty('--k',(p.clientWidth-18)/390));const ro=new ResizeObserver(fit);document.querySelectorAll('.phone').forEach(p=>ro.observe(p));fit();
+}
+</script>
+</body>
+</html>

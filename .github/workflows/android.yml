@@ -1,0 +1,61 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: npm ci
+
+      - name: Build web files for the app
+        run: npm run build:android-web
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: App icon and splash screen
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#070d24' --splashBackgroundColor '#070d24' --iconBackgroundColorDark '#070d24' --splashBackgroundColorDark '#070d24'
+
+      - name: Copy web files into Android
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MoneyAndMinutes.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MoneyAndMinutes-apk
+          path: MoneyAndMinutes.apk
+
+      - name: Publish as a release (download link for phones)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Money & Minutes v1.0.${{ github.run_number }}
+          files: MoneyAndMinutes.apk

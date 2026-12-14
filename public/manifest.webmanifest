@@ -1,0 +1,23 @@
+{
+  "name": "Money & Minutes",
+  "short_name": "Money&Minutes",
+  "description": "Plan your money and cut your screen time, in one simple app.",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d24",
+  "theme_color": "#070d24",
+  "categories": ["finance", "lifestyle", "productivity"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Money", "url": "/app/#money", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Detox", "url": "/app/#detox", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "online.moneyandminutes.app",
+  "appName": "Money & Minutes",
+  "webDir": "android-web",
+  "android": {
+    "backgroundColor": "#070d24"
+  }
+}

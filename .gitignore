@@ -1,0 +1,6 @@
+node_modules/
+dist/
+android-web/
+android/
+*.apk
+.DS_Store
