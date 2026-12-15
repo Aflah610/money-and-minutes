@@ -4,3 +4,4 @@ android-web/
 android/
 *.apk
 .DS_Store
+!public/download/MoneyAndMinutes.apk
