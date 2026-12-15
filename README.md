@@ -23,6 +23,6 @@ npm run dev
 - `CLOUDFLARE_API_TOKEN`: a token with the "Cloudflare Pages: Edit" permission
 - `CLOUDFLARE_ACCOUNT_ID`: from the Cloudflare dashboard
 
-## Payment links
+## Payments
 
-Set `RAZORPAY_LINK` and `DODO_LINK` near the bottom of `index.html`.
+Razorpay Standard Checkout (India, UPI and cards). The page calls `/api/razorpay/order` and `/api/razorpay/verify` in `worker/index.js`.

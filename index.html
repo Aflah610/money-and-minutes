@@ -16,280 +16,171 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070d24;--card:#0f1838;--line:#22305f;--ink:#f2f4ff;--mute:#9aa6d6;--sun:#f7e463;--mint:#6fe3c1;--blue:#2a3fd6}
+:root{color-scheme:dark;--bg:#070d24;--card:#0f1838;--line:#22305f;--ink:#f2f4ff;--mute:#9aa6d6;--sun:#f7e463;--mint:#6fe3c1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.brand{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
-.in{max-width:1180px;margin:0 auto;padding:0 max(18px,5vw)}
-nav{position:sticky;top:0;z-index:5;background:#070d24e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10}
-nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
-.brand img{width:34px;height:34px;border-radius:10px}
-nav .links{display:flex;gap:18px;align-items:center}
-nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
-@media(max-width:640px){nav .links a:not(.btn){display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;background:var(--sun);color:#070d24!important;font-weight:800;text-decoration:none;border:0;font-size:17px}
-.btn.alt{background:#ffffff12;color:var(--ink)!important}
-nav .btn{min-height:42px;padding:0 16px;font-size:15px}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:560px;margin:0 auto;padding:0 18px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
-.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 0}
-.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(40% 50% at 75% 40%,#2a3fd655,transparent 70%),radial-gradient(30% 40% at 20% 20%,#6fe3c122,transparent 70%);pointer-events:none}
-.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-.tag{display:inline-block;background:#ffffff10;border:1px solid #ffffff1a;border-radius:20px;padding:5px 14px;font-size:14px;color:var(--mute);margin-bottom:18px}
-h1{font-size:clamp(40px,7vw,68px);font-weight:900;letter-spacing:-.02em}
-h1 .y{color:var(--sun)}h1 .m{color:var(--mint)}
-.lead{font-size:clamp(17px,2vw,20px);color:#c8cff0;max-width:34em;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.small{color:var(--mute);font-size:14px;margin-top:12px}
-.phones{position:relative;height:clamp(440px,52vw,600px)}
-.phone{position:absolute;width:min(270px,46%);aspect-ratio:390/844;border-radius:40px;background:#000;padding:9px;box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff22}
-.phone{overflow:hidden}.phone iframe{width:390px;height:844px;border:0;border-radius:32px;display:block;transform-origin:0 0;transform:scale(var(--k,.65));pointer-events:none}
-.phone.a{left:8%;top:0;transform:rotate(-5deg);z-index:2}
-.phone.b{right:6%;top:50px;transform:rotate(6deg)}
-@media(max-width:860px){.phones{height:500px}.phone{width:min(240px,48%)}.phone.a{left:2%}.phone.b{right:2%}}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:9px}
+nav .links{display:flex;gap:12px;font-size:13px;font-weight:700;white-space:nowrap}.brand{white-space:nowrap}@media(max-width:400px){.brand{font-size:16px}.brand img{width:26px;height:26px}nav .links a:not(.skip){display:none}.ticks{font-size:14px;gap:6px 8px}}
+nav .links a{color:var(--mute)}
+nav .links a.skip{color:var(--ink)}
 
-section{padding:clamp(56px,8vw,100px) 0}
-h2{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.01em}
-.sub{color:var(--mute);max-width:40em;margin:12px 0 0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:36px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.panel{border-radius:28px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
-.panel.money{background:linear-gradient(150deg,#2a3fd6,#141d63 70%)}
-.panel.detox{background:linear-gradient(150deg,#0f5a55,#0b2a3a 70%)}
-.panel h3{font-size:28px;font-weight:900;margin-bottom:6px}
-.panel p{margin:0 0 16px;color:#dfe4ff}
-.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.panel li{display:flex;gap:10px;align-items:flex-start}
-.panel li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:7px;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23070d24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
-.panel.detox li::before{background-color:var(--mint)}
+.hero{padding:20px 0 6px;background:radial-gradient(70% 60% at 85% 0%,#2a3fd640,transparent 70%)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--mint);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(32px,8.6vw,44px);font-weight:900;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sun)}
+.lead{color:#c8cff0;margin:12px 0}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:15px}
+.ticks li{display:flex;gap:8px;align-items:center}
+.ticks li::before{content:"✓";color:var(--mint);font-weight:900}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:s}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
-.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--sun);color:#070d24;font:900 18px "Red Hat Display",sans-serif;margin-bottom:12px}
-.step h3{font-size:20px;margin-bottom:6px}
-.step p{margin:0;color:var(--mute);font-size:16px}
-
-.price{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
-@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
-.amt{font:900 clamp(56px,9vw,88px)/1 "Red Hat Display",sans-serif;color:var(--sun)}
-.amt small{font-size:20px;color:var(--mute);font-weight:700}
-.price .box{display:grid;gap:10px}
-.note{font-size:14px;color:var(--mute)}
-
-.goal{background:linear-gradient(160deg,#16215a,#0f1838);border:1px solid var(--line);border-radius:28px;padding:28px;margin-top:28px}
-.goal .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
-.goal .raised{font:900 clamp(30px,6vw,46px)/1.1 "Red Hat Display",sans-serif;color:var(--sun)}
-.goal .of{color:var(--mute);font-weight:700}
-.goal .bar{position:relative;height:22px;border-radius:999px;background:#ffffff14;margin:18px 0 12px;overflow:hidden}
-.goal .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--sun));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.goal .ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700}
-.goal .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:#c8cff0;font-size:15px}
-.goal .meta b{color:var(--ink)}
-.btn[hidden]{display:none}
-footer .legal a{color:inherit}
-.amtpick{display:grid;gap:10px}
+.buy{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:12px;scroll-margin-top:12px}
+.buy h2{font-size:24px}
+.amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amt b{font:900 50px/1 "Red Hat Display",sans-serif;color:var(--sun)}
+.amt span{color:var(--mute);font-size:14px;font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.chips button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:800 16px "Red Hat Text",sans-serif;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#070d24}
-.own{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
-.own span{display:flex;align-items:center;gap:4px;background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font-weight:800}
-.own input{width:90px;min-height:42px;background:none;border:0;color:var(--ink);font:800 17px "Red Hat Text",sans-serif;outline:none}
+.chips button{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:#ffffff08;color:var(--ink);font:800 16px "Red Hat Text",sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--sun);background:#f7e46318;color:var(--sun)}
+.own{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px}
+.own span{display:flex;align-items:center;gap:4px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font-weight:800}
+.own input{width:84px;min-height:42px;background:none;border:0;color:var(--ink);font:800 17px "Red Hat Text",sans-serif;outline:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border-radius:16px;background:var(--sun);color:#070d24!important;font-weight:800;text-decoration:none;font:800 17px "Red Hat Text",sans-serif;width:100%;border:0;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.methods{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.methods span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.note{font-size:13px;color:var(--mute);margin:0;text-align:center}
 .payerr{margin:0;color:#ff9b9b;font-size:15px}
-.thanks{background:#6fe3c11a;border:1px solid #6fe3c155;border-radius:14px;padding:12px 14px;color:var(--ink);font-size:15px}
-#payIndia[disabled]{opacity:.6;cursor:wait}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sun);color:#070d24;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
-.skip:focus{top:12px}
-.hl{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.hl li{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:999px;padding:4px 12px;font-size:14px;color:#c8cff0}
-.buy{padding-top:clamp(40px,6vw,72px)}
-.trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
-.trust li{display:flex;gap:10px;align-items:center;color:#c8cff0}
-.trust li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px;background:var(--mint);color:#070d24;font-weight:900;font-size:13px}
-.faq{display:grid;gap:10px;margin-top:24px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
-.faq summary{cursor:pointer;font-weight:800;font-size:18px;list-style-position:outside}
-.faq p{margin:10px 0 0;color:#c8cff0}
-.stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;background:#0f1838f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 10px 40px #0008}
-.stick[hidden]{display:none}
-.stick b{font:900 22px "Red Hat Display",sans-serif;color:var(--sun)}
-.stick span{color:var(--mute);font-size:14px}
-.stick .btn{min-height:44px}
-body{padding-bottom:84px}
-.feat-phones{display:none}
-@media(max-width:860px){.hero-phones{display:none}.hero{padding-bottom:8px}.feat-phones{display:block;margin-bottom:36px}}
-.payswitch{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;justify-self:center}
-.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
-@media(max-width:760px){.install{grid-template-columns:minmax(0,1fr)}}
-.install .card{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
-.install h3{font-size:22px;margin-bottom:10px}
-.install ol{margin:0;padding-left:20px;color:#c8cff0;display:grid;gap:6px}
+.thanks{background:#6fe3c11a;border:1px solid #6fe3c155;border-radius:14px;padding:12px 14px;font-size:15px}
+.goal{border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mute)}
+.goal .row{display:flex;justify-content:space-between;gap:8px}
+.goal .row b{color:var(--ink)}
+.goal .track{height:8px;border-radius:9px;background:#ffffff14;margin:6px 0;overflow:hidden}
+.goal .fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--mint),var(--sun));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 
-.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
-@media(max-width:760px){.privacy{grid-template-columns:minmax(0,1fr)}}
-.privacy div{border-top:2px solid var(--mint);padding-top:14px}
-.privacy h3{font-size:19px;margin-bottom:4px}
-.privacy p{margin:0;color:var(--mute);font-size:16px}
+section{padding:42px 0 0}
+h2{font-size:26px;font-weight:900}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 6px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:0 0 44%;margin:0;scroll-snap-align:start}
+.shots img{width:100%;aspect-ratio:390/844;display:block;border-radius:22px;border:6px solid #000;box-shadow:0 0 0 1px #ffffff22}
+.shots figcaption{text-align:center;color:var(--mute);font-size:13px;font-style:italic;margin-top:6px}
+.feat{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;color:#c8cff0}
+.feat li{padding-left:14px;border-left:3px solid var(--sun)}
+.feat b{color:var(--ink)}
 
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.video{position:relative;margin:16px auto 0;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;width:min(100%,340px)}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:var(--sun);color:#070d24;border:0;border-radius:40px;padding:14px 22px;font:800 17px "Red Hat Text",sans-serif;cursor:pointer;box-shadow:0 10px 30px #0008}
+.vmeta{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 0}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sun);font-weight:900}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:#c8cff0;font-size:15px}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:13px;text-align:center}
+footer p{margin:4px 0}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#070d24f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ffffff14;padding:10px 0 calc(10px + env(safe-area-inset-bottom));transition:transform .25s}
+.bar.hide{transform:translateY(110%)}
+.bar .in{display:flex;align-items:center;gap:14px}
+.bar .p{font:900 24px/1 "Red Hat Display",sans-serif;color:var(--sun);white-space:nowrap}
+.bar .p small{display:block;font:500 12px "Red Hat Text",sans-serif;color:var(--mute);margin-top:2px}
+.bar .btn{min-height:46px;flex:1}
 </style>
 </head>
 <body>
-<a class="skip" href="#price">Skip to checkout</a>
 <nav><div class="in">
   <a class="brand" href="#top"><img src="/icons/icon-192.png" alt="">Money &amp; Minutes</a>
-  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn" href="#price">Get it</a></div>
+  <div class="links"><a class="skip" href="#buy">Skip to checkout</a><a href="/app/">Open app</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="in">
-  <div>
-    <span class="tag">For iPhone, Android and the web</span>
-    <h1>Save more <span class="y">money</span>.<br>Waste fewer <span class="m">minutes</span>.</h1>
-    <p class="lead">One simple app that shows where your money goes and how much time your phone takes. Set a budget, log spending in two taps, run phone-free focus sessions and build a streak.</p>
-    <div class="cta">
-      <a class="btn" id="payBtn" href="#price">Get it · ₹200 suggested</a>
-      <a class="btn alt" href="/app/">Try the app</a>
+  <span class="eyebrow">Money + screen time, in one app</span>
+  <h1>Keep your <em>money</em>. Get back your <em>minutes</em>.</h1>
+  <p class="lead">See where your salary and your hours go, and take control of both.</p>
+  <ul class="ticks"><li>Budget in 2 taps</li><li>Phone-free focus</li><li>Screen-time log</li><li>No ads</li></ul>
+
+  <div class="buy" id="buy">
+    <h2>Get Money &amp; Minutes</h2>
+    <div class="amt"><b>₹200</b><span>suggested · one-time · pay what you want</span></div>
+    <div class="chips" role="group" aria-label="Choose an amount"><button type="button" data-a="99">₹99</button><button type="button" data-a="200" aria-pressed="true">₹200</button><button type="button" data-a="499">₹499</button><button type="button" data-a="999">₹999</button></div>
+    <label class="own">Or your own amount <span>₹<input id="amtInput" type="number" inputmode="numeric" min="10" max="100000" step="1" value="200" aria-label="Amount in rupees"></span></label>
+    <button class="btn" id="payIndia" type="button">Pay ₹200 and start</button>
+    <p class="payerr" id="payErr" role="alert" hidden></p>
+    <div class="thanks" id="thanks" hidden><b>Thank you! 🎉</b> Your payment went through. <a href="/app/">Open the app</a></div>
+    <div class="methods"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Cards</span></div>
+    <p class="note">Secure checkout by Razorpay · 7-day full refund</p>
+    <div class="goal" aria-live="polite">
+      <div class="row"><span><b id="goalRaised">₹0</b> raised of ₹4,00,000</span><span><b id="goalPeople">0</b> supporters</span></div>
+      <div class="track" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="400000" aria-valuenow="0" id="goalBar"><div class="fill" id="goalFill"></div></div>
     </div>
-    <ul class="hl"><li>Budget planner</li><li>Focus timer</li><li>Screen-time log</li><li>No ads, no sign-up</li></ul>
-  </div>
-  <div class="phones hero-phones" aria-hidden="true">
-    <div class="phone a"><iframe src="/app/#money" title="Money screen" tabindex="-1" loading="lazy"></iframe></div>
-    <div class="phone b"><iframe src="/app/#detox" title="Detox screen" tabindex="-1" loading="lazy"></iframe></div>
   </div>
 </div></header>
 
-<section id="price" class="buy"><div class="in">
-  <div class="price">
-    <div>
-      <h2>Get Money &amp; Minutes</h2>
-      <p class="sub">Pay what feels fair. Any amount gets you every feature and every future update.</p>
-      <ul class="trust">
-        <li>One-time payment, no subscription</li>
-        <li>UPI, GPay, PhonePe or card</li>
-        <li>7-day full refund, no questions asked</li>
-        <li>Works on iPhone, Android and the web</li>
-      </ul>
-    </div>
-    <div class="box">
-      <div class="amt">₹200 <small>suggested</small></div>
-      <div class="amtpick" id="amtPick">
-        <div class="chips" role="group" aria-label="Choose an amount"><button type="button" data-a="99">₹99</button><button type="button" data-a="200" aria-pressed="true">₹200</button><button type="button" data-a="499">₹499</button><button type="button" data-a="999">₹999</button></div>
-        <label class="own">Or your own amount <span>₹<input id="amtInput" type="number" inputmode="numeric" min="10" max="100000" step="1" value="200" aria-label="Amount in rupees"></span></label>
-      </div>
-      <button class="btn" id="payIndia" type="button">Pay ₹200 with UPI or card</button>
-      <p class="payerr" id="payErr" role="alert" hidden></p>
-      <div class="thanks" id="thanks" hidden><b>Thank you! 🎉</b> Your payment went through and the goal bar has moved. <a href="/app/">Open the app</a></div>
-      <a class="btn" id="payIntl" href="#" hidden>Pay with card</a>
-      <button class="payswitch" id="paySwitch" type="button">Paying from outside India?</button>
-      <p class="note" id="payNote">Secure checkout by Razorpay.</p>
-    </div>
-  </div>
-  <div class="goal" id="goal" style="margin-top:20px" aria-live="polite">
-    <div class="top">
-      <div><div class="raised" id="goalRaised">₹0</div><div class="of">raised of ₹4,00,000 goal</div></div>
-      <span class="tag">14-day challenge</span>
-    </div>
-    <div class="bar" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="400000" aria-valuenow="0" id="goalBar"><div class="fill" id="goalFill"></div></div>
-    <div class="ticks"><span>₹0</span><span>₹1L</span><span>₹2L</span><span>₹3L</span><span>₹4L</span></div>
-    <div class="meta"><span><b id="goalPct">0%</b> of the goal</span><span><b id="goalPeople">0</b> supporters</span><span>Every payment moves the bar</span></div>
-  </div>
-</div></section>
-
 <section id="features"><div class="in">
-  <div class="phones feat-phones" aria-hidden="true">
-    <div class="phone a"><iframe src="/app/#money" title="Money screen preview" tabindex="-1" loading="lazy"></iframe></div>
-    <div class="phone b"><iframe src="/app/#detox" title="Detox screen preview" tabindex="-1" loading="lazy"></iframe></div>
+  <h2>What you get</h2>
+  <div class="shots">
+    <figure><img src="/shots/1.jpg" alt="Money screen showing the amount left to spend this month" loading="lazy"><figcaption>Know what's left this month</figcaption></figure>
+    <figure><img src="/shots/2.jpg" alt="Expenses listed day by day" loading="lazy"><figcaption>Every rupee, day by day</figcaption></figure>
+    <figure><img src="/shots/3.jpg" alt="Focus timer set to 25 minutes" loading="lazy"><figcaption>Put the phone down</figcaption></figure>
+    <figure><img src="/shots/4.jpg" alt="Seven-day screen time chart and daily habits" loading="lazy"><figcaption>Watch your hours drop</figcaption></figure>
   </div>
-  <h2>Two tools that work together</h2>
-  <p class="sub">Money and time leak away in the same place: your phone. Money &amp; Minutes helps you see both and take control of both.</p>
-  <div class="two">
-    <div class="panel money">
-      <h3>Money</h3>
-      <p>Know exactly what's left and what you can safely spend today.</p>
-      <ul>
-        <li>Monthly income, savings goal and budgets per category</li>
-        <li>Add an expense in two taps from the + button</li>
-        <li>"Safe to spend per day" worked out for you</li>
-        <li>Warnings when a category goes over budget</li>
-        <li>Expenses grouped by day, with undo</li>
-      </ul>
-    </div>
-    <div class="panel detox">
-      <h3>Minutes</h3>
-      <p>Take back hours from scrolling, one small win at a time.</p>
-      <ul>
-        <li>Phone-free focus timer: 15, 25, 45 or 60 minutes</li>
-        <li>Log daily screen time against your own limit</li>
-        <li>7-day chart and a streak for days under the limit</li>
-        <li>Six simple daily detox habits to tick off</li>
-        <li>Works offline once installed</li>
-      </ul>
-    </div>
-  </div>
+  <ul class="feat">
+    <li><b>A real budget.</b> Income, savings goal and a limit for each category.</li>
+    <li><b>Safe to spend today.</b> The app works out your daily amount for you.</li>
+    <li><b>Focus sessions.</b> 15 to 60 minutes with your phone face down.</li>
+    <li><b>Screen-time tracking.</b> A 7-day chart, your own limit and a streak.</li>
+    <li><b>Works everywhere.</b> iPhone, Android and the web, even offline.</li>
+  </ul>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="in">
-  <h2>How it works</h2>
-  <div class="steps">
-    <div class="step"><b>1</b><h3>Pay what you want</h3><p>Choose any amount. ₹200 is suggested. Pay by UPI or card.</p></div>
-    <div class="step"><b>2</b><h3>Open your link</h3><p>You get the app link right away on the payment confirmation.</p></div>
-    <div class="step"><b>3</b><h3>Add to home screen</h3><p>It installs like a normal app on iPhone and Android.</p></div>
+<section><div class="in">
+  <h2>Watch it in under two minutes</h2>
+  <div class="video">
+    <video id="reel" src="/media/reel.mp4" poster="/media/reel-cover.jpg" preload="none" playsinline></video>
+    <button class="play" id="play" type="button">▶ Play video</button>
   </div>
+  <p class="vmeta">Malayalam · 1:39 · turn the sound on</p>
 </div></section>
 
-
-<section id="install" style="padding-top:0"><div class="in">
-  <h2>Install on your phone</h2>
-  <div class="install">
-    <div class="card"><h3>iPhone</h3><ol><li>Open the app link in <b>Safari</b></li><li>Tap the <b>Share</b> button</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li></ol></div>
-    <div class="card"><h3>Android</h3><ol><li>Tap <b>Download for Android</b> below</li><li>Open the file and allow <b>Install unknown apps</b> if asked</li><li>Or open the app link in <b>Chrome</b> and tap <b>Install app</b></li></ol><p style="margin-top:16px"><a class="btn" href="/download/MoneyAndMinutes.apk" download>Download for Android</a></p></div>
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="in">
-  <h2>Private by design</h2>
-  <div class="privacy">
-    <div><h3>No account</h3><p>Nothing to sign up for. Open it and start.</p></div>
-    <div><h3>Stays on your phone</h3><p>Your numbers are saved only on your device, never on a server.</p></div>
-    <div><h3>Backup anytime</h3><p>Copy a backup and restore it on a new phone.</p></div>
-  </div>
-</div></section>
-
-<section id="faq" style="padding-top:0"><div class="in">
+<section id="faq"><div class="in">
   <h2>Questions</h2>
-  <div class="faq">
-    <details><summary>Is this a subscription?</summary><p>No. You pay once, any amount you choose, and keep every feature and future update.</p></details>
-    <details><summary>What happens after I pay?</summary><p>You see a thank-you message and get a receipt from Razorpay. Then open the app at moneyandminutes.online/app, or download it for Android from the install section. No account or sign-in needed.</p></details>
-    <details><summary>Does it work on my phone?</summary><p>Yes. On iPhone, open it in Safari and tap Add to Home Screen. On Android, download the app or install it from Chrome. It also works in any browser on a computer.</p></details>
-    <details><summary>Where is my data stored?</summary><p>Only on your phone. Nothing you enter is sent to us. Use the backup option in the app to move it to a new phone.</p></details>
-    <details><summary>What is the ₹4 lakh goal?</summary><p>This is a 14-day challenge to raise ₹4,00,000 by selling the app. Every payment moves the bar on this page.</p></details>
-    <details><summary>Can I get a refund?</summary><p>Yes. Write to us within 7 days of paying and we refund you in full. See the <a href="/refund/">refund policy</a>.</p></details>
-  </div>
+  <details><summary>What happens after I pay?</summary><p>You see a thank-you message and get a receipt from Razorpay. Then open the app at moneyandminutes.online/app. No account or sign-in needed.</p></details>
+  <details><summary>How do I put it on my phone?</summary><p><b>iPhone:</b> open the app in Safari, tap Share, then Add to Home Screen. <b>Android:</b> <a href="/download/MoneyAndMinutes.apk" download>download the app</a>, or open it in Chrome and tap Install app.</p></details>
+  <details><summary>Is this a subscription?</summary><p>No. You pay once, any amount you choose, and keep every feature and future update.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Only on your phone. Nothing you enter is sent to us. Use the backup option in the app to move it to a new phone.</p></details>
+  <details><summary>What is the ₹4 lakh goal?</summary><p>A challenge to raise ₹4,00,000 by selling the app. Every payment moves the bar on this page.</p></details>
+  <details><summary>Can I get a refund?</summary><p>Yes. Write to us within 7 days of paying and we refund you in full. See the <a href="/refund/">refund policy</a>.</p></details>
 </div></section>
 
 <footer><div class="in">
-  <span>© 2026 Money &amp; Minutes</span>
-  <span class="legal"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/shipping/">Delivery</a> · <a href="/contact/">Contact</a></span>
+  <p><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/shipping/">Delivery</a> · <a href="/contact/">Contact</a></p>
+  <p>© 2026 Money &amp; Minutes</p>
 </div></footer>
 
-<div class="stick" id="stick" hidden><div><b>₹200</b> <span>suggested · one-time</span></div><a class="btn" href="#price">Get it</a></div>
+<div class="bar" id="bar"><div class="in">
+  <div class="p">₹200<small>suggested · one-time</small></div>
+  <a class="btn" href="#buy">Get Money &amp; Minutes</a>
+</div></div>
 
 <script>
 {
-/* Paste your payment links here */
-const DODO_LINK='';      /* your Dodo Payments checkout link */
-const set=(id,url)=>{const a=document.getElementById(id);if(url){a.href=url;a.rel='noopener'}else{a.href='#price'}};
-set('payIntl',DODO_LINK);
-
-/* Razorpay checkout (India): buyer picks the amount, the server makes the order and checks the result. */
+/* Razorpay checkout: buyer picks the amount, the server makes the order and checks the result. */
 const amtInput=document.getElementById('amtInput'),payBtn=document.getElementById('payIndia'),payErr=document.getElementById('payErr'),chips=[...document.querySelectorAll('.chips button')];
 const curAmt=()=>Math.round(Number(amtInput.value)||0);
-const syncAmt=()=>{const a=curAmt();payBtn.textContent=a>=10?`Pay ₹${a.toLocaleString('en-IN')} with UPI or card`:'Pay with UPI or card';chips.forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.a)===a)))};
+const syncAmt=()=>{const a=curAmt();payBtn.textContent=a>=10?`Pay ₹${a.toLocaleString('en-IN')} and start`:'Pay and start';chips.forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.a)===a)))};
 chips.forEach(c=>c.addEventListener('click',()=>{amtInput.value=c.dataset.a;syncAmt()}));
 amtInput.addEventListener('input',syncAmt);
 const showErr=m=>{payErr.textContent=m;payErr.hidden=!m};
@@ -313,29 +204,25 @@ payBtn.addEventListener('click',async()=>{
 });
 syncAmt();
 
-/* Show Razorpay in India and Dodo everywhere else; the small link swaps them. */
-const india=document.getElementById('payIndia'),intl=document.getElementById('payIntl'),sw=document.getElementById('paySwitch'),note=document.getElementById('payNote');
-const showPay=inIndia=>{india.hidden=!inIndia;document.getElementById('amtPick').hidden=!inIndia;intl.hidden=inIndia;sw.textContent=inIndia?'Paying from outside India?':'Paying from India? Use UPI';note.textContent=inIndia?'Secure checkout by Razorpay.':'Secure checkout by Dodo Payments. Prices shown in your currency.';sw.dataset.india=inIndia?'1':'0'};
-sw.addEventListener('click',()=>showPay(sw.dataset.india!=='1'));
-showPay(true);
-fetch('/api/geo').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.country)showPay(g.country==='IN')}).catch(()=>{});
+/* Bottom bar: hidden while the checkout is on screen */
+const bar=document.getElementById('bar');
+new IntersectionObserver(([e])=>bar.classList.toggle('hide',e.isIntersecting)).observe(document.getElementById('buy'));
 
-
-/* Sticky "Get it" bar: shown only when the checkout is off screen */
-const stick=document.getElementById('stick'),buy=document.getElementById('price');
-new IntersectionObserver(([e])=>{stick.hidden=e.isIntersecting||e.boundingClientRect.top>0&&scrollY<200},{threshold:0}).observe(buy);
 /* Live goal bar */
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const loadGoal=()=>fetch('/api/progress').then(r=>r.ok?r.json():null).then(p=>{if(!p)return;
   const pct=Math.min(100,p.raised/p.target*100);
   document.getElementById('goalRaised').textContent=inr(p.raised);
-  document.getElementById('goalPct').textContent=(pct>0&&pct<1?pct.toFixed(1):Math.floor(pct))+'%';
   document.getElementById('goalPeople').textContent=p.supporters.toLocaleString('en-IN');
   document.getElementById('goalFill').style.width=Math.max(pct,p.raised>0?1.5:0)+'%';
   document.getElementById('goalBar').setAttribute('aria-valuenow',p.raised);
 }).catch(()=>{});
 loadGoal();setInterval(()=>{if(!document.hidden)loadGoal()},30000);
-const fit=()=>document.querySelectorAll('.phone').forEach(p=>p.style.setProperty('--k',(p.clientWidth-18)/390));const ro=new ResizeObserver(fit);document.querySelectorAll('.phone').forEach(p=>ro.observe(p));fit();
+
+/* Video */
+const v=document.getElementById('reel'),pl=document.getElementById('play');
+pl.addEventListener('click',()=>{pl.hidden=true;v.controls=true;v.play()});
+v.addEventListener('play',()=>{pl.hidden=true;v.controls=true});
 }
 </script>
 </body>
