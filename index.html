@@ -92,6 +92,16 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.01em}
 .goal .meta b{color:var(--ink)}
 .btn[hidden]{display:none}
 footer .legal a{color:inherit}
+.amtpick{display:grid;gap:10px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:800 16px "Red Hat Text",sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#070d24}
+.own{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
+.own span{display:flex;align-items:center;gap:4px;background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font-weight:800}
+.own input{width:90px;min-height:42px;background:none;border:0;color:var(--ink);font:800 17px "Red Hat Text",sans-serif;outline:none}
+.payerr{margin:0;color:#ff9b9b;font-size:15px}
+.thanks{background:#6fe3c11a;border:1px solid #6fe3c155;border-radius:14px;padding:12px 14px;color:var(--ink);font-size:15px}
+#payIndia[disabled]{opacity:.6;cursor:wait}
 .payswitch{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;justify-self:center}
 .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
 @media(max-width:760px){.install{grid-template-columns:minmax(0,1fr)}}
@@ -187,7 +197,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="box">
       <div class="amt">₹199 <small>suggested</small></div>
-      <a class="btn" id="payIndia" href="#">Pay with UPI or card</a>
+      <div class="amtpick" id="amtPick">
+        <div class="chips" role="group" aria-label="Choose an amount"><button type="button" data-a="99">₹99</button><button type="button" data-a="199" aria-pressed="true">₹199</button><button type="button" data-a="499">₹499</button><button type="button" data-a="999">₹999</button></div>
+        <label class="own">Or your own amount <span>₹<input id="amtInput" type="number" inputmode="numeric" min="10" max="100000" step="1" value="199" aria-label="Amount in rupees"></span></label>
+      </div>
+      <button class="btn" id="payIndia" type="button">Pay ₹199 with UPI or card</button>
+      <p class="payerr" id="payErr" role="alert" hidden></p>
+      <div class="thanks" id="thanks" hidden><b>Thank you! 🎉</b> Your payment went through and the goal bar has moved. <a href="/app/">Open the app</a></div>
       <a class="btn" id="payIntl" href="#" hidden>Pay with card</a>
       <button class="payswitch" id="paySwitch" type="button">Paying from outside India?</button>
       <p class="note" id="payNote">Secure checkout by Razorpay.</p>
@@ -220,14 +236,40 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 {
 /* Paste your payment links here */
-const RAZORPAY_LINK='';  /* e.g. https://rzp.io/l/yourpage */
 const DODO_LINK='';      /* your Dodo Payments checkout link */
 const set=(id,url)=>{const a=document.getElementById(id);if(url){a.href=url;a.rel='noopener'}else{a.href='#price'}};
-set('payIndia',RAZORPAY_LINK);set('payIntl',DODO_LINK);
+set('payIntl',DODO_LINK);
+
+/* Razorpay checkout (India): buyer picks the amount, the server makes the order and checks the result. */
+const amtInput=document.getElementById('amtInput'),payBtn=document.getElementById('payIndia'),payErr=document.getElementById('payErr'),chips=[...document.querySelectorAll('.chips button')];
+const curAmt=()=>Math.round(Number(amtInput.value)||0);
+const syncAmt=()=>{const a=curAmt();payBtn.textContent=a>=10?`Pay ₹${a.toLocaleString('en-IN')} with UPI or card`:'Pay with UPI or card';chips.forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.a)===a)))};
+chips.forEach(c=>c.addEventListener('click',()=>{amtInput.value=c.dataset.a;syncAmt()}));
+amtInput.addEventListener('input',syncAmt);
+const showErr=m=>{payErr.textContent=m;payErr.hidden=!m};
+let rzpLoaded;
+const loadRzp=()=>rzpLoaded||(rzpLoaded=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=()=>{rzpLoaded=null;no(new Error('Could not load checkout. Check your connection and try again.'))};document.head.appendChild(sc)}));
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Something went wrong. Please try again.');return d});
+payBtn.addEventListener('click',async()=>{
+  showErr('');const a=curAmt();
+  if(a<10||a>100000){showErr('Choose an amount between ₹10 and ₹1,00,000.');return}
+  payBtn.disabled=true;
+  try{
+    await loadRzp();
+    const o=await post('/api/razorpay/order',{amount:a});
+    const rzp=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Money & Minutes',description:'Pay what you want',image:location.origin+'/icons/icon-192.png',theme:{color:'#2a3fd6'},
+      handler:async res=>{try{await post('/api/razorpay/verify',res);document.getElementById('thanks').hidden=false;loadGoal()}catch(e){showErr('Payment received, but we could not confirm it yet. If it does not show in a few minutes, contact us.')}},
+      modal:{ondismiss:()=>{payBtn.disabled=false}}});
+    rzp.on('payment.failed',r=>showErr(r.error&&r.error.description?r.error.description:'Payment failed. Please try again.'));
+    rzp.open();
+  }catch(e){showErr(e.message)}
+  finally{payBtn.disabled=false}
+});
+syncAmt();
 
 /* Show Razorpay in India and Dodo everywhere else; the small link swaps them. */
 const india=document.getElementById('payIndia'),intl=document.getElementById('payIntl'),sw=document.getElementById('paySwitch'),note=document.getElementById('payNote');
-const showPay=inIndia=>{india.hidden=!inIndia;intl.hidden=inIndia;sw.textContent=inIndia?'Paying from outside India?':'Paying from India? Use UPI';note.textContent=inIndia?'Secure checkout by Razorpay.':'Secure checkout by Dodo Payments. Prices shown in your currency.';sw.dataset.india=inIndia?'1':'0'};
+const showPay=inIndia=>{india.hidden=!inIndia;document.getElementById('amtPick').hidden=!inIndia;intl.hidden=inIndia;sw.textContent=inIndia?'Paying from outside India?':'Paying from India? Use UPI';note.textContent=inIndia?'Secure checkout by Razorpay.':'Secure checkout by Dodo Payments. Prices shown in your currency.';sw.dataset.india=inIndia?'1':'0'};
 sw.addEventListener('click',()=>showPay(sw.dataset.india!=='1'));
 showPay(true);
 fetch('/api/geo').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.country)showPay(g.country==='IN')}).catch(()=>{});

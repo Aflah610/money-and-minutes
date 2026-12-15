@@ -17,5 +17,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  "vars": {
+    // Public key id, safe to show in the browser. Switch to the rzp_live_ key after KYC.
+    "RAZORPAY_KEY_ID": "rzp_test_UCLZM2nf9q3rC9"
+  },
   "observability": { "enabled": true }
 }

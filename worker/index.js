@@ -1,9 +1,12 @@
 // Money & Minutes Worker: serves the static site (dist/) and a small API.
 //   GET  /api/progress          -> { raised, target, supporters }
 //   GET  /api/geo               -> { country }  (from Cloudflare, used to pick Razorpay or Dodo)
+//   POST /api/razorpay/order    -> creates a Razorpay order for the amount the buyer chose
+//   POST /api/razorpay/verify   -> checks the checkout signature and counts the payment
 //   POST /api/webhooks/razorpay -> counts captured Razorpay payments
 //   POST /api/webhooks/dodo     -> counts succeeded Dodo Payments payments
-// Secrets (set in Cloudflare, never in code): RAZORPAY_WEBHOOK_SECRET, DODO_WEBHOOK_SECRET.
+// Secrets (set in Cloudflare, never in code): RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, DODO_WEBHOOK_SECRET.
+// Plain vars (wrangler.jsonc): RAZORPAY_KEY_ID (public, shown to the browser).
 
 const TARGET_INR = 400000;
 
@@ -45,6 +48,54 @@ async function record(env, { id, provider, amountMinor, currency }) {
   await env.DB.prepare(
     'INSERT OR IGNORE INTO payments (id, provider, amount_minor, currency, amount_inr) VALUES (?, ?, ?, ?, ?)'
   ).bind(id, provider, amountMinor, currency.toUpperCase(), inr).run();
+}
+
+const MIN_INR = 10;
+const MAX_INR = 100000;
+
+async function razorpayApi(env, path, init = {}) {
+  const auth = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
+  const res = await fetch(`https://api.razorpay.com/v1${path}`, {
+    ...init,
+    headers: { authorization: `Basic ${auth}`, 'content-type': 'application/json', ...(init.headers || {}) },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Razorpay ${path} ${res.status}: ${data?.error?.description || 'error'}`);
+  return data;
+}
+
+// Buyer picks the amount (pay what you want); the server turns it into an order.
+async function createOrder(request, env) {
+  if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) return json({ error: 'not configured' }, { status: 503 });
+  const { amount } = await request.json().catch(() => ({}));
+  const rupees = Math.round(Number(amount));
+  if (!Number.isFinite(rupees) || rupees < MIN_INR || rupees > MAX_INR) {
+    return json({ error: `Choose an amount between ₹${MIN_INR} and ₹${MAX_INR.toLocaleString('en-IN')}` }, { status: 400 });
+  }
+  const order = await razorpayApi(env, '/orders', {
+    method: 'POST',
+    body: JSON.stringify({ amount: rupees * 100, currency: 'INR', receipt: `mm_${Date.now()}`, notes: { product: 'Money & Minutes' } }),
+  });
+  return json({ order_id: order.id, amount: order.amount, currency: order.currency, key_id: env.RAZORPAY_KEY_ID });
+}
+
+// Checkout returns order id, payment id and signature = hex HMAC-SHA256("order_id|payment_id", key secret).
+async function verifyPayment(request, env) {
+  if (!env.RAZORPAY_KEY_SECRET) return json({ error: 'not configured' }, { status: 503 });
+  const b = await request.json().catch(() => ({}));
+  const orderId = String(b.razorpay_order_id || '');
+  const paymentId = String(b.razorpay_payment_id || '');
+  const given = String(b.razorpay_signature || '');
+  const expected = toHex(await hmac(enc.encode(env.RAZORPAY_KEY_SECRET), `${orderId}|${paymentId}`));
+  if (!orderId || !paymentId || !safeEqual(given, expected)) return json({ ok: false, error: 'bad signature' }, { status: 400 });
+
+  // Count what Razorpay says was paid, not what the browser says.
+  const p = await razorpayApi(env, `/payments/${encodeURIComponent(paymentId)}`);
+  if (p.order_id !== orderId || !['captured', 'authorized'].includes(p.status)) {
+    return json({ ok: false, error: `payment ${p.status}` }, { status: 400 });
+  }
+  await record(env, { id: `rzp_${p.id}`, provider: 'razorpay', amountMinor: p.amount, currency: p.currency || 'INR' });
+  return json({ ok: true, payment_id: p.id, amount: p.amount });
 }
 
 // Razorpay: X-Razorpay-Signature is hex HMAC-SHA256 of the raw body with the webhook secret.
@@ -111,6 +162,8 @@ export default {
     try {
       if (pathname === '/api/progress' && method === 'GET') return await progress(env);
       if (pathname === '/api/geo' && method === 'GET') return json({ country: request.cf?.country || null });
+      if (pathname === '/api/razorpay/order' && method === 'POST') return await createOrder(request, env);
+      if (pathname === '/api/razorpay/verify' && method === 'POST') return await verifyPayment(request, env);
       if (pathname === '/api/webhooks/razorpay' && method === 'POST') return await razorpay(request, env);
       if (pathname === '/api/webhooks/dodo' && method === 'POST') return await dodo(request, env);
       if (pathname.startsWith('/api/')) return json({ error: 'not found' }, { status: 404 });
