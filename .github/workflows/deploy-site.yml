@@ -22,6 +22,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Add the latest Android APK to the site
+        run: |
+          mkdir -p dist/download
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern MoneyAndMinutes.apk --dir dist/download || echo "No APK release yet"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Create the Pages project the first time
         run: npx wrangler pages project create moneyandminutes --production-branch=main || true
         env:
