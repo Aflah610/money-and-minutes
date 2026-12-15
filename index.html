@@ -102,6 +102,26 @@ footer .legal a{color:inherit}
 .payerr{margin:0;color:#ff9b9b;font-size:15px}
 .thanks{background:#6fe3c11a;border:1px solid #6fe3c155;border-radius:14px;padding:12px 14px;color:var(--ink);font-size:15px}
 #payIndia[disabled]{opacity:.6;cursor:wait}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sun);color:#070d24;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+.hl{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.hl li{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:999px;padding:4px 12px;font-size:14px;color:#c8cff0}
+.buy{padding-top:clamp(40px,6vw,72px)}
+.trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.trust li{display:flex;gap:10px;align-items:center;color:#c8cff0}
+.trust li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px;background:var(--mint);color:#070d24;font-weight:900;font-size:13px}
+.faq{display:grid;gap:10px;margin-top:24px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:800;font-size:18px;list-style-position:outside}
+.faq p{margin:10px 0 0;color:#c8cff0}
+.stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;background:#0f1838f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 10px 40px #0008}
+.stick[hidden]{display:none}
+.stick b{font:900 22px "Red Hat Display",sans-serif;color:var(--sun)}
+.stick span{color:var(--mute);font-size:14px}
+.stick .btn{min-height:44px}
+body{padding-bottom:84px}
+.feat-phones{display:none}
+@media(max-width:860px){.hero-phones{display:none}.hero{padding-bottom:8px}.feat-phones{display:block;margin-bottom:36px}}
 .payswitch{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;justify-self:center}
 .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
 @media(max-width:760px){.install{grid-template-columns:minmax(0,1fr)}}
@@ -120,9 +140,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 </head>
 <body>
+<a class="skip" href="#price">Skip to checkout</a>
 <nav><div class="in">
   <a class="brand" href="#top"><img src="/icons/icon-192.png" alt="">Money &amp; Minutes</a>
-  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#price">Price</a><a class="btn" href="/app/">Open app</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn" href="#price">Get it</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="in">
@@ -131,18 +152,59 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <h1>Save more <span class="y">money</span>.<br>Waste fewer <span class="m">minutes</span>.</h1>
     <p class="lead">One simple app that shows where your money goes and how much time your phone takes. Set a budget, log spending in two taps, run phone-free focus sessions and build a streak.</p>
     <div class="cta">
-      <a class="btn" id="payBtn" href="#price">Get it, pay what you want</a>
+      <a class="btn" id="payBtn" href="#price">Get it · ₹199 suggested</a>
       <a class="btn alt" href="/app/">Try the app</a>
     </div>
-    <p class="small">No sign-up. No ads. Your data stays on your phone.</p>
+    <ul class="hl"><li>Budget planner</li><li>Focus timer</li><li>Screen-time log</li><li>No ads, no sign-up</li></ul>
   </div>
-  <div class="phones" aria-hidden="true">
+  <div class="phones hero-phones" aria-hidden="true">
     <div class="phone a"><iframe src="/app/#money" title="Money screen" tabindex="-1" loading="lazy"></iframe></div>
     <div class="phone b"><iframe src="/app/#detox" title="Detox screen" tabindex="-1" loading="lazy"></iframe></div>
   </div>
 </div></header>
 
+<section id="price" class="buy"><div class="in">
+  <div class="price">
+    <div>
+      <h2>Get Money &amp; Minutes</h2>
+      <p class="sub">Pay what feels fair. Any amount gets you every feature and every future update.</p>
+      <ul class="trust">
+        <li>One-time payment, no subscription</li>
+        <li>UPI, GPay, PhonePe or card</li>
+        <li>7-day full refund, no questions asked</li>
+        <li>Works on iPhone, Android and the web</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="amt">₹199 <small>suggested</small></div>
+      <div class="amtpick" id="amtPick">
+        <div class="chips" role="group" aria-label="Choose an amount"><button type="button" data-a="99">₹99</button><button type="button" data-a="199" aria-pressed="true">₹199</button><button type="button" data-a="499">₹499</button><button type="button" data-a="999">₹999</button></div>
+        <label class="own">Or your own amount <span>₹<input id="amtInput" type="number" inputmode="numeric" min="10" max="100000" step="1" value="199" aria-label="Amount in rupees"></span></label>
+      </div>
+      <button class="btn" id="payIndia" type="button">Pay ₹199 with UPI or card</button>
+      <p class="payerr" id="payErr" role="alert" hidden></p>
+      <div class="thanks" id="thanks" hidden><b>Thank you! 🎉</b> Your payment went through and the goal bar has moved. <a href="/app/">Open the app</a></div>
+      <a class="btn" id="payIntl" href="#" hidden>Pay with card</a>
+      <button class="payswitch" id="paySwitch" type="button">Paying from outside India?</button>
+      <p class="note" id="payNote">Secure checkout by Razorpay.</p>
+    </div>
+  </div>
+  <div class="goal" id="goal" style="margin-top:20px" aria-live="polite">
+    <div class="top">
+      <div><div class="raised" id="goalRaised">₹0</div><div class="of">raised of ₹4,00,000 goal</div></div>
+      <span class="tag">14-day challenge</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="400000" aria-valuenow="0" id="goalBar"><div class="fill" id="goalFill"></div></div>
+    <div class="ticks"><span>₹0</span><span>₹1L</span><span>₹2L</span><span>₹3L</span><span>₹4L</span></div>
+    <div class="meta"><span><b id="goalPct">0%</b> of the goal</span><span><b id="goalPeople">0</b> supporters</span><span>Every payment moves the bar</span></div>
+  </div>
+</div></section>
+
 <section id="features"><div class="in">
+  <div class="phones feat-phones" aria-hidden="true">
+    <div class="phone a"><iframe src="/app/#money" title="Money screen preview" tabindex="-1" loading="lazy"></iframe></div>
+    <div class="phone b"><iframe src="/app/#detox" title="Detox screen preview" tabindex="-1" loading="lazy"></iframe></div>
+  </div>
   <h2>Two tools that work together</h2>
   <p class="sub">Money and time leak away in the same place: your phone. Money &amp; Minutes helps you see both and take control of both.</p>
   <div class="two">
@@ -180,36 +242,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </div></section>
 
-<section id="price" style="padding-top:0"><div class="in">
-  <div class="goal" id="goal" aria-live="polite">
-    <div class="top">
-      <div><div class="raised" id="goalRaised">₹0</div><div class="of">raised of ₹4,00,000 goal</div></div>
-      <span class="tag">14-day challenge</span>
-    </div>
-    <div class="bar" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="400000" aria-valuenow="0" id="goalBar"><div class="fill" id="goalFill"></div></div>
-    <div class="ticks"><span>₹0</span><span>₹1L</span><span>₹2L</span><span>₹3L</span><span>₹4L</span></div>
-    <div class="meta"><span><b id="goalPct">0%</b> of the goal</span><span><b id="goalPeople">0</b> supporters</span><span>Every payment moves the bar</span></div>
-  </div>
-  <div class="price" style="margin-top:28px">
-    <div>
-      <h2>Pay what feels fair</h2>
-      <p class="sub">Money &amp; Minutes is made by one independent developer in Kerala. Pay any amount you like and get every feature, with every future update included.</p>
-    </div>
-    <div class="box">
-      <div class="amt">₹199 <small>suggested</small></div>
-      <div class="amtpick" id="amtPick">
-        <div class="chips" role="group" aria-label="Choose an amount"><button type="button" data-a="99">₹99</button><button type="button" data-a="199" aria-pressed="true">₹199</button><button type="button" data-a="499">₹499</button><button type="button" data-a="999">₹999</button></div>
-        <label class="own">Or your own amount <span>₹<input id="amtInput" type="number" inputmode="numeric" min="10" max="100000" step="1" value="199" aria-label="Amount in rupees"></span></label>
-      </div>
-      <button class="btn" id="payIndia" type="button">Pay ₹199 with UPI or card</button>
-      <p class="payerr" id="payErr" role="alert" hidden></p>
-      <div class="thanks" id="thanks" hidden><b>Thank you! 🎉</b> Your payment went through and the goal bar has moved. <a href="/app/">Open the app</a></div>
-      <a class="btn" id="payIntl" href="#" hidden>Pay with card</a>
-      <button class="payswitch" id="paySwitch" type="button">Paying from outside India?</button>
-      <p class="note" id="payNote">Secure checkout by Razorpay.</p>
-    </div>
-  </div>
-</div></section>
 
 <section id="install" style="padding-top:0"><div class="in">
   <h2>Install on your phone</h2>
@@ -228,10 +260,24 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </div></section>
 
+<section id="faq" style="padding-top:0"><div class="in">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>Is this a subscription?</summary><p>No. You pay once, any amount you choose, and keep every feature and future update.</p></details>
+    <details><summary>What happens after I pay?</summary><p>You see a thank-you message and get a receipt from Razorpay. Then open the app at moneyandminutes.online/app, or download it for Android from the install section. No account or sign-in needed.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. On iPhone, open it in Safari and tap Add to Home Screen. On Android, download the app or install it from Chrome. It also works in any browser on a computer.</p></details>
+    <details><summary>Where is my data stored?</summary><p>Only on your phone. Nothing you enter is sent to us. Use the backup option in the app to move it to a new phone.</p></details>
+    <details><summary>What is the ₹4 lakh goal?</summary><p>This is a 14-day challenge to raise ₹4,00,000 by selling the app. Every payment moves the bar on this page.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. Write to us within 7 days of paying and we refund you in full. See the <a href="/refund/">refund policy</a>.</p></details>
+  </div>
+</div></section>
+
 <footer><div class="in">
   <span>© 2026 Money &amp; Minutes</span>
   <span class="legal"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refund/">Refunds</a> · <a href="/shipping/">Delivery</a> · <a href="/contact/">Contact</a></span>
 </div></footer>
+
+<div class="stick" id="stick" hidden><div><b>₹199</b> <span>suggested · one-time</span></div><a class="btn" href="#price">Get it</a></div>
 
 <script>
 {
@@ -274,6 +320,10 @@ sw.addEventListener('click',()=>showPay(sw.dataset.india!=='1'));
 showPay(true);
 fetch('/api/geo').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.country)showPay(g.country==='IN')}).catch(()=>{});
 
+
+/* Sticky "Get it" bar: shown only when the checkout is off screen */
+const stick=document.getElementById('stick'),buy=document.getElementById('price');
+new IntersectionObserver(([e])=>{stick.hidden=e.isIntersecting||e.boundingClientRect.top>0&&scrollY<200},{threshold:0}).observe(buy);
 /* Live goal bar */
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const loadGoal=()=>fetch('/api/progress').then(r=>r.ok?r.json():null).then(p=>{if(!p)return;
