@@ -1,9 +1,21 @@
 {
-  // Cloudflare Worker that serves the built site (dist/) as static assets.
+  // Cloudflare Worker: serves the built site (dist/) and the small API in worker/index.js.
   // Cloudflare Workers Builds runs `npm run build` then `npx wrangler deploy` on every push to main.
   "name": "moneyandminutes",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moneyandminutes",
+      "database_id": "f575b8b4-3383-4ede-84d8-33a192cfde77",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
 }

@@ -81,6 +81,17 @@ h2{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.01em}
 .price .box{display:grid;gap:10px}
 .note{font-size:14px;color:var(--mute)}
 
+.goal{background:linear-gradient(160deg,#16215a,#0f1838);border:1px solid var(--line);border-radius:28px;padding:28px;margin-top:28px}
+.goal .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.goal .raised{font:900 clamp(30px,6vw,46px)/1.1 "Red Hat Display",sans-serif;color:var(--sun)}
+.goal .of{color:var(--mute);font-weight:700}
+.goal .bar{position:relative;height:22px;border-radius:999px;background:#ffffff14;margin:18px 0 12px;overflow:hidden}
+.goal .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--sun));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.goal .ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700}
+.goal .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:#c8cff0;font-size:15px}
+.goal .meta b{color:var(--ink)}
+.btn[hidden]{display:none}
+.payswitch{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;justify-self:center}
 .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
 @media(max-width:760px){.install{grid-template-columns:minmax(0,1fr)}}
 .install .card{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
@@ -159,16 +170,26 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </div></section>
 
 <section id="price" style="padding-top:0"><div class="in">
-  <div class="price">
+  <div class="goal" id="goal" aria-live="polite">
+    <div class="top">
+      <div><div class="raised" id="goalRaised">₹0</div><div class="of">raised of ₹4,00,000 goal</div></div>
+      <span class="tag">14-day challenge</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Goal progress" aria-valuemin="0" aria-valuemax="400000" aria-valuenow="0" id="goalBar"><div class="fill" id="goalFill"></div></div>
+    <div class="ticks"><span>₹0</span><span>₹1L</span><span>₹2L</span><span>₹3L</span><span>₹4L</span></div>
+    <div class="meta"><span><b id="goalPct">0%</b> of the goal</span><span><b id="goalPeople">0</b> supporters</span><span>Every payment moves the bar</span></div>
+  </div>
+  <div class="price" style="margin-top:28px">
     <div>
       <h2>Pay what feels fair</h2>
       <p class="sub">Money &amp; Minutes is made by one independent developer at Stretford Labs in Kerala. Pay any amount you like and get every feature, with every future update included.</p>
     </div>
     <div class="box">
       <div class="amt">₹199 <small>suggested</small></div>
-      <a class="btn" id="payIndia" href="#">Pay in India (UPI / card)</a>
-      <a class="btn alt" id="payIntl" href="#">Pay from abroad (card)</a>
-      <p class="note">Secure checkout by Razorpay (India) and Dodo Payments (international).</p>
+      <a class="btn" id="payIndia" href="#">Pay with UPI or card</a>
+      <a class="btn" id="payIntl" href="#" hidden>Pay with card</a>
+      <button class="payswitch" id="paySwitch" type="button">Paying from outside India?</button>
+      <p class="note" id="payNote">Secure checkout by Razorpay.</p>
     </div>
   </div>
 </div></section>
@@ -202,6 +223,25 @@ const RAZORPAY_LINK='';  /* e.g. https://rzp.io/l/yourpage */
 const DODO_LINK='';      /* your Dodo Payments checkout link */
 const set=(id,url)=>{const a=document.getElementById(id);if(url){a.href=url;a.rel='noopener'}else{a.href='#price'}};
 set('payIndia',RAZORPAY_LINK);set('payIntl',DODO_LINK);
+
+/* Show Razorpay in India and Dodo everywhere else; the small link swaps them. */
+const india=document.getElementById('payIndia'),intl=document.getElementById('payIntl'),sw=document.getElementById('paySwitch'),note=document.getElementById('payNote');
+const showPay=inIndia=>{india.hidden=!inIndia;intl.hidden=inIndia;sw.textContent=inIndia?'Paying from outside India?':'Paying from India? Use UPI';note.textContent=inIndia?'Secure checkout by Razorpay.':'Secure checkout by Dodo Payments. Prices shown in your currency.';sw.dataset.india=inIndia?'1':'0'};
+sw.addEventListener('click',()=>showPay(sw.dataset.india!=='1'));
+showPay(true);
+fetch('/api/geo').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.country)showPay(g.country==='IN')}).catch(()=>{});
+
+/* Live goal bar */
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const loadGoal=()=>fetch('/api/progress').then(r=>r.ok?r.json():null).then(p=>{if(!p)return;
+  const pct=Math.min(100,p.raised/p.target*100);
+  document.getElementById('goalRaised').textContent=inr(p.raised);
+  document.getElementById('goalPct').textContent=(pct>0&&pct<1?pct.toFixed(1):Math.floor(pct))+'%';
+  document.getElementById('goalPeople').textContent=p.supporters.toLocaleString('en-IN');
+  document.getElementById('goalFill').style.width=Math.max(pct,p.raised>0?1.5:0)+'%';
+  document.getElementById('goalBar').setAttribute('aria-valuenow',p.raised);
+}).catch(()=>{});
+loadGoal();setInterval(()=>{if(!document.hidden)loadGoal()},30000);
 const fit=()=>document.querySelectorAll('.phone').forEach(p=>p.style.setProperty('--k',(p.clientWidth-18)/390));const ro=new ResizeObserver(fit);document.querySelectorAll('.phone').forEach(p=>ro.observe(p));fit();
 }
 </script>
