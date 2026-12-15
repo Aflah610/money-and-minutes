@@ -18,8 +18,8 @@
     }
   ],
   "vars": {
-    // Public key id, safe to show in the browser. Switch to the rzp_live_ key after KYC.
-    "RAZORPAY_KEY_ID": "rzp_test_UCLZM2nf9q3rC9"
+    // Public key id, safe to show in the browser. Live key; the matching secret is RAZORPAY_KEY_SECRET in Cloudflare.
+    "RAZORPAY_KEY_ID": "rzp_live_UCLjrUdnkdqvt3"
   },
   "observability": { "enabled": true }
 }
