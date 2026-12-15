@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker that serves the built site (dist/) as static assets.
+  // Cloudflare Workers Builds runs `npm run build` then `npx wrangler deploy` on every push to main.
+  "name": "moneyandminutes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
