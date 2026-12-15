@@ -1,6 +1,6 @@
 # Money & Minutes
 
-A money planner and a digital-detox timer in one app, by Stretford Labs.
+A money planner and a digital-detox timer in one app.
 All data stays on the phone (localStorage); there is no backend.
 
 One codebase, three ways to use it:
